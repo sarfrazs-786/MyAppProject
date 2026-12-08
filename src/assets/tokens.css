@@ -1,0 +1,108 @@
+﻿/* Design tokens. Components use these variables only; no hard-coded colours. */
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #f3f5f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #eaeef4;
+  --color-border: #dfe4ec;
+  --color-text: #1a2233;
+  --color-text-muted: #5f6b7e;
+  --color-primary: #0066ee;
+  --color-primary-hover: #0052c2;
+  --color-on-primary: #ffffff;
+  --color-primary-soft: #e5efff;
+  --color-warning: #b26a00;
+  --color-warning-soft: #fff1d6;
+  --color-danger: #c62828;
+  --color-danger-soft: #fde4e4;
+  --color-protein: #0f9d8a;
+  --color-carbs: #b26a00;
+  --color-fat: #8e24aa;
+  --color-overlay: rgb(0 0 0 / 0.45);
+  --shadow-card: 0 1px 2px rgb(20 30 50 / 0.06);
+  --shadow-sheet: 0 -8px 32px rgb(0 0 0 / 0.2);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-full: 999px;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.625rem;
+
+  --touch-target: 2.75rem; /* 44px */
+  --tab-bar-height: 3.75rem;
+  --content-max-width: 37.5rem; /* 600px */
+
+  --z-tab-bar: 20;
+  --z-sheet: 40;
+  --z-toast: 60;
+}
+
+/* An explicit choice from Settings sets data-theme; with none, the system setting decides.
+   The dark palette is therefore declared twice and must be kept identical. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0f131a;
+  --color-surface: #1a2029;
+  --color-surface-2: #242c38;
+  --color-border: #2f3947;
+  --color-text: #e8edf5;
+  --color-text-muted: #9aa6b8;
+  --color-primary: #5aa0ff;
+  --color-primary-hover: #7bb2ff;
+  --color-on-primary: #06142b;
+  --color-primary-soft: #16294a;
+  --color-warning: #ffb74d;
+  --color-warning-soft: #3a2c10;
+  --color-danger: #ef6b6b;
+  --color-danger-soft: #3a1c1c;
+  --color-protein: #4fd1bd;
+  --color-carbs: #ffb74d;
+  --color-fat: #ce93d8;
+  --color-overlay: rgb(0 0 0 / 0.65);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-sheet: 0 -8px 32px rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: #0f131a;
+    --color-surface: #1a2029;
+    --color-surface-2: #242c38;
+    --color-border: #2f3947;
+    --color-text: #e8edf5;
+    --color-text-muted: #9aa6b8;
+    --color-primary: #5aa0ff;
+    --color-primary-hover: #7bb2ff;
+    --color-on-primary: #06142b;
+    --color-primary-soft: #16294a;
+    --color-warning: #ffb74d;
+    --color-warning-soft: #3a2c10;
+    --color-danger: #ef6b6b;
+    --color-danger-soft: #3a1c1c;
+    --color-protein: #4fd1bd;
+    --color-carbs: #ffb74d;
+    --color-fat: #ce93d8;
+    --color-overlay: rgb(0 0 0 / 0.65);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-sheet: 0 -8px 32px rgb(0 0 0 / 0.6);
+  }
+}
+

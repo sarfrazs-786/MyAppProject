@@ -1,0 +1,89 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function numBetween(v, lo, hi) {
+      return v is number && v >= lo && v <= hi;
+    }
+
+    // Optional numeric field: absent, or a number in range.
+    function optNum(d, key, hi) {
+      return !(key in d) || numBetween(d[key], 0, hi);
+    }
+
+    function optStr(d, key, maxLen) {
+      return !(key in d) || (d[key] is string && d[key].size() <= maxLen);
+    }
+
+    // Optional body stats captured during onboarding.
+    function validBody(b) {
+      return b.sex in ['female', 'male']
+        && numBetween(b.age, 13, 100)
+        && numBetween(b.heightCm, 100, 250)
+        && numBetween(b.weightLb, 66, 700)
+        && b.activityLevel in ['sedentary', 'light', 'moderate', 'active'];
+    }
+
+    function validProfile(d) {
+      return d.displayName is string && d.displayName.size() <= 100
+        && d.email is string && d.email.size() <= 320
+        && numBetween(d.calorieGoal, 500, 10000)
+        && d.onboarded is bool
+        && (!('body' in d) || validBody(d.body))
+        && (!('weeklyChangeLb' in d) || numBetween(d.weeklyChangeLb, -2, 2));
+    }
+
+    function validFood(d) {
+      return d.name is string && d.name.size() >= 1 && d.name.size() <= 100
+        && d.nameLower is string && d.nameLower.size() <= 100
+        && optStr(d, 'brand', 100)
+        && optStr(d, 'notes', 500)
+        && numBetween(d.servingSize, 0.001, 100000)
+        && d.servingUnit is string && d.servingUnit.size() >= 1 && d.servingUnit.size() <= 30
+        && numBetween(d.calories, 0, 10000)
+        && optNum(d, 'protein', 10000)
+        && optNum(d, 'carbs', 10000)
+        && optNum(d, 'fat', 10000)
+        && numBetween(d.useCount, 0, 1000000);
+    }
+
+    function validEntry(d) {
+      return d.date is string && d.date.size() == 10
+        && d.meal in ['breakfast', 'lunch', 'dinner', 'snack']
+        && d.foodName is string && d.foodName.size() >= 1 && d.foodName.size() <= 100
+        && numBetween(d.servingSize, 0.001, 100000)
+        && d.servingUnit is string && d.servingUnit.size() <= 30
+        && numBetween(d.caloriesPerServing, 0, 10000)
+        && optNum(d, 'proteinPerServing', 10000)
+        && optNum(d, 'carbsPerServing', 10000)
+        && optNum(d, 'fatPerServing', 10000)
+        && numBetween(d.servings, 0.01, 100)
+        && numBetween(d.totalCalories, 0, 1000000)
+        && optNum(d, 'totalProtein', 1000000)
+        && optNum(d, 'totalCarbs', 1000000)
+        && optNum(d, 'totalFat', 1000000);
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validProfile(request.resource.data);
+
+      match /foods/{foodId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validFood(request.resource.data);
+      }
+
+      match /entries/{entryId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validEntry(request.resource.data);
+      }
+    }
+
+    // Everything else is denied by default.
+  }
+}
