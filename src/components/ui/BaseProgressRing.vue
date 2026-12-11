@@ -68,23 +68,23 @@ const dashOffset = computed(() => CIRCUMFERENCE * (1 - fraction.value))
 .ring__track,
 .ring__fill {
   fill: none;
-  stroke-width: 10;
+  stroke-width: 9;
 }
 .ring__track {
-  stroke: var(--color-surface-2);
+  stroke: var(--ring-track, var(--color-surface-2));
 }
 .ring__fill {
   stroke-linecap: round;
-  transition: stroke-dashoffset 0.4s;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ring__fill--ok {
-  stroke: var(--color-primary);
+  stroke: var(--ring-fill, var(--color-primary));
 }
 .ring__fill--near {
-  stroke: var(--color-warning);
+  stroke: var(--ring-warning, var(--color-warning));
 }
 .ring__fill--over {
-  stroke: var(--color-danger);
+  stroke: var(--ring-danger, var(--color-danger));
 }
 .ring__center {
   position: absolute;

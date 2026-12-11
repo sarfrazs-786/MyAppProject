@@ -64,14 +64,18 @@ function bump(direction: 1 | -1): void {
 }
 .stepper__label {
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: 700;
 }
 .stepper__row {
   display: flex;
   align-items: center;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+}
+.stepper__row:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-soft);
 }
 .stepper__row--error {
   border-color: var(--color-danger);
@@ -79,10 +83,16 @@ function bump(direction: 1 | -1): void {
 .stepper__btn {
   width: var(--touch-target);
   height: var(--touch-target);
-  background: transparent;
+  background: var(--color-surface);
   border: 0;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-card);
   font-size: var(--font-size-lg);
+  font-weight: 700;
   color: var(--color-primary);
+}
+.stepper__btn:active {
+  transform: scale(0.94);
 }
 .stepper__input {
   flex: 1;

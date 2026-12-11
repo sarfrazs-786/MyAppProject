@@ -54,6 +54,7 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: center;
   background: var(--color-overlay);
+  backdrop-filter: blur(4px);
 }
 .overlay--dialog {
   align-items: center;
@@ -78,6 +79,15 @@ onBeforeUnmount(() => {
 .overlay--sheet .panel {
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
+.overlay--sheet .panel::before {
+  content: '';
+  align-self: center;
+  width: 2.5rem;
+  height: 0.3rem;
+  margin-top: var(--space-2);
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
 .panel__header {
   display: flex;
   align-items: center;
@@ -90,8 +100,9 @@ onBeforeUnmount(() => {
 .panel__close {
   width: var(--touch-target);
   height: var(--touch-target);
-  background: transparent;
+  background: var(--color-surface-2);
   border: 0;
+  border-radius: var(--radius-full);
   color: var(--color-text-muted);
 }
 .panel__body {

@@ -416,3 +416,7 @@ firestore.rules
 - [ ] Editing servings on an entry updates totals immediately.
 - [ ] One user can never see or modify another user's data (verified by security-rule tests).
 - [ ] All screens are usable at 360 px width without horizontal scrolling.
+
+## Visual design
+
+Fresh emerald/teal palette (light and dark) defined entirely in `src/assets/tokens.css`: `--gradient-primary` for buttons, FAB and progress; `--gradient-hero` + `--hero-*` tokens for the diary summary card; rounded (1rem/1.5rem) borderless cards with soft layered shadows; floating glass tab bar with inline SVG icons. Components must only use these tokens.

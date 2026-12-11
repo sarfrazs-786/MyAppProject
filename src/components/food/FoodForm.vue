@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseConfirmDialog from '@/components/ui/BaseConfirmDialog.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import { MAX_NAME_LENGTH, MAX_NOTES_LENGTH, MAX_NUTRIENT, MAX_UNIT_LENGTH } from '@/constants/limits'
 import type { Food, FoodInput } from '@/types'
+import { caloriesFromMacros } from '@/utils/nutrition'
 import { parseNumber, validateNumberRange, validateRequiredText } from '@/utils/validators'
 
 const props = defineProps<{
@@ -31,6 +32,16 @@ const fat = ref(text(f?.fat))
 const notes = ref(f?.notes ?? '')
 const touched = ref(false)
 const confirmDuplicate = ref(false)
+
+// Calories follow the macros as they are typed; they stay editable for foods where the label differs.
+watch([protein, carbs, fat], () => {
+  const kcal = caloriesFromMacros({
+    protein: parseNumber(protein.value) ?? undefined,
+    carbs: parseNumber(carbs.value) ?? undefined,
+    fat: parseNumber(fat.value) ?? undefined,
+  })
+  if (kcal !== null) calories.value = String(kcal)
+})
 
 const nutrient = { min: 0, max: MAX_NUTRIENT, required: false }
 const errors = computed(() => ({
@@ -86,7 +97,7 @@ function onConfirmDuplicate(): void {
         :error="shown('servingUnit')"
       />
     </div>
-    <BaseInput v-model="calories" label="Calories per serving" inputmode="decimal" suffix="kcal" :error="shown('calories')" />
+    <BaseInput v-model="calories" label="Calories per serving" inputmode="decimal" suffix="kcal" hint="Calculated from protein, carbs and fat (4/4/9 kcal per g). You can edit it." :error="shown('calories')" />
     <div class="form__trio">
       <BaseInput v-model="protein" label="Protein" inputmode="decimal" suffix="g" :error="shown('protein')" />
       <BaseInput v-model="carbs" label="Carbs" inputmode="decimal" suffix="g" :error="shown('carbs')" />

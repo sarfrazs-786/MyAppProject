@@ -28,13 +28,19 @@ const id = useId()
 }
 .field__label {
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: 700;
 }
 .field__select {
   min-height: var(--touch-target);
   padding: 0 var(--space-3);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  border: 2px solid transparent;
   border-radius: var(--radius-md);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field__select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-soft);
+  outline: 0;
 }
 </style>

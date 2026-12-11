@@ -33,35 +33,45 @@ withDefaults(
   min-height: var(--touch-target);
   padding: 0 var(--space-4);
   border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  font-weight: 600;
-  transition: background-color 0.15s;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  transition: transform 0.12s, box-shadow 0.15s, background-color 0.15s, filter 0.15s;
 }
 .btn--block {
   width: 100%;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 .btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
 .btn--primary {
-  background: var(--color-primary);
+  background: var(--gradient-primary);
+  box-shadow: var(--shadow-fab);
   color: var(--color-on-primary);
 }
 .btn--primary:hover:not(:disabled) {
-  background: var(--color-primary-hover);
+  filter: brightness(1.08);
 }
 .btn--secondary {
-  background: var(--color-surface);
-  border-color: var(--color-border);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+.btn--secondary:hover:not(:disabled) {
+  filter: brightness(0.96);
 }
 .btn--ghost {
   background: transparent;
   color: var(--color-primary);
 }
+.btn--ghost:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+}
 .btn--danger {
   background: var(--color-danger);
-  color: #fff;
+  color: var(--color-on-danger);
 }
 .btn__spinner {
   width: 1em;

@@ -75,3 +75,15 @@ export function entryToLoggable(entry: Entry): Loggable {
     fat: entry.fat,
   }
 }
+
+/** Atwater factors: kcal per gram of protein, carbohydrate and fat. */
+const KCAL_PER_G = { protein: 4, carbs: 4, fat: 9 } as const
+
+/** Calories implied by the macros (4/4/9 kcal per gram), or null when none are given. */
+export function caloriesFromMacros(macros: { protein?: number; carbs?: number; fat?: number }): number | null {
+  const { protein, carbs, fat } = macros
+  if (protein === undefined && carbs === undefined && fat === undefined) return null
+  const kcal =
+    (protein ?? 0) * KCAL_PER_G.protein + (carbs ?? 0) * KCAL_PER_G.carbs + (fat ?? 0) * KCAL_PER_G.fat
+  return Math.round(kcal)
+}

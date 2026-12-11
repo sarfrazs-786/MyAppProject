@@ -56,21 +56,22 @@ const hasMessage = computed(() => Boolean(props.error || props.hint))
 }
 .field__label {
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: 700;
 }
 .field__control {
   display: flex;
   align-items: center;
   min-height: var(--touch-target);
   padding: 0 var(--space-3);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  border: 2px solid transparent;
   border-radius: var(--radius-md);
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
 }
 .field__control:focus-within {
+  background: var(--color-surface);
   border-color: var(--color-primary);
-  outline: 2px solid var(--color-primary);
-  outline-offset: -1px;
+  box-shadow: 0 0 0 4px var(--color-primary-soft);
 }
 .field__control--error {
   border-color: var(--color-danger);

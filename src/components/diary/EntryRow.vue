@@ -26,7 +26,7 @@ defineEmits<{ select: []; delete: [] }>()
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px dashed var(--color-border);
 }
 .row__main {
   display: flex;
@@ -50,7 +50,8 @@ defineEmits<{ select: []; delete: [] }>()
   font-size: var(--font-size-sm);
 }
 .row__kcal {
-  font-weight: 600;
+  color: var(--color-primary);
+  font-weight: 800;
 }
 .row__delete {
   width: var(--touch-target);

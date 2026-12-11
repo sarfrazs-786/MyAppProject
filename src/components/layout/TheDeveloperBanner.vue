@@ -10,7 +10,8 @@
   background: var(--color-primary-soft);
   color: var(--color-primary);
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-align: center;
 }
 </style>

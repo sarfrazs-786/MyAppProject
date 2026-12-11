@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { NEAR_GOAL_RATIO } from '@/constants/limits'
 import type { Entry, Food } from '@/types'
 import {
+  caloriesFromMacros,
   entryToLoggable,
   foodToLoggable,
   goalStatus,
@@ -146,5 +147,20 @@ describe('foodToLoggable / entryToLoggable', () => {
     })
     expect(loggable).not.toHaveProperty('foodName')
     expect(loggable).not.toHaveProperty('totalCalories')
+  })
+})
+
+describe('caloriesFromMacros', () => {
+  it('uses 4/4/9 kcal per gram and rounds', () => {
+    expect(caloriesFromMacros({ protein: 10, carbs: 20, fat: 5 })).toBe(165)
+    expect(caloriesFromMacros({ protein: 1.3, carbs: 0, fat: 0.3 })).toBe(8)
+  })
+
+  it('treats missing macros as zero when at least one is given', () => {
+    expect(caloriesFromMacros({ fat: 10 })).toBe(90)
+  })
+
+  it('returns null when no macros are given', () => {
+    expect(caloriesFromMacros({})).toBeNull()
   })
 })

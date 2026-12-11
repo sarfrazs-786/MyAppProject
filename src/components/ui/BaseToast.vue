@@ -27,11 +27,11 @@ defineEmits<{ action: []; dismiss: [] }>()
   background: var(--color-text);
   color: var(--color-bg);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-raised);
 }
 .toast--error {
   background: var(--color-danger);
-  color: #fff;
+  color: var(--color-on-danger);
 }
 .toast__message {
   flex: 1;

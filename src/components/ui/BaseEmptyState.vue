@@ -17,10 +17,14 @@ defineProps<{ title: string; description?: string }>()
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-6) var(--space-4);
+  background: var(--color-surface);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
   text-align: center;
 }
 .empty__title {
-  font-weight: 600;
+  font-size: var(--font-size-lg);
+  font-weight: 800;
 }
 .empty__description {
   color: var(--color-text-muted);

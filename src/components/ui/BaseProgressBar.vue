@@ -36,10 +36,10 @@ const percent = computed(() =>
 .bar__fill {
   height: 100%;
   border-radius: var(--radius-full);
-  transition: width 0.25s;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .bar__fill--ok {
-  background: var(--color-primary);
+  background: var(--gradient-primary);
 }
 .bar__fill--near {
   background: var(--color-warning);

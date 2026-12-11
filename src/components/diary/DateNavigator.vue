@@ -26,13 +26,19 @@ function onPick(event: Event): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: var(--space-1);
+  background: var(--color-surface);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-card);
 }
 .nav__btn {
   width: var(--touch-target);
   height: var(--touch-target);
-  background: transparent;
+  background: var(--color-primary-soft);
   border: 0;
-  font-size: var(--font-size-xl);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-lg);
+  font-weight: 800;
   color: var(--color-primary);
 }
 .nav__label {
@@ -43,7 +49,7 @@ function onPick(event: Event): void {
   min-width: 9rem;
   min-height: var(--touch-target);
   font-size: var(--font-size-lg);
-  font-weight: 700;
+  font-weight: 800;
 }
 .nav__picker {
   position: absolute;

@@ -18,19 +18,21 @@ defineEmits<{ back: [] }>()
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 3.5rem;
+  min-height: 4rem;
 }
 .header__back {
   width: var(--touch-target);
   height: var(--touch-target);
-  margin-left: calc(var(--space-2) * -1);
-  background: transparent;
+  margin-left: 0;
+  background: var(--color-surface);
   border: 0;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-card);
   font-size: var(--font-size-lg);
 }
 .header__title {
   flex: 1;
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-xl);
 }
 .header__actions {
   display: flex;

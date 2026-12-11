@@ -40,25 +40,27 @@ const subtotal = computed(() => props.entries.reduce((sum, e) => sum + e.totalCa
 
 <style scoped>
 .meal {
-  padding: var(--space-3) var(--space-4) var(--space-1);
+  padding: var(--space-4) var(--space-4) var(--space-1);
   background: var(--color-surface);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
 }
 .meal__header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: var(--space-1);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-2);
 }
 .meal__title {
   font-size: var(--font-size-md);
 }
 .meal__subtotal {
-  color: var(--color-text-muted);
+  padding: 0 var(--space-3);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-full);
+  color: var(--color-primary);
   font-size: var(--font-size-sm);
+  font-weight: 700;
 }
 .meal__actions {
   display: flex;
