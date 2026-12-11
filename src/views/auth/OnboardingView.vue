@@ -38,20 +38,17 @@ function onStats(value: BodyStats): void {
   step.value = 'plan'
 }
 
-async function finish(save: boolean): Promise<void> {
+async function finish(): Promise<void> {
   loading.value = true
   try {
     const body = stats.value
+    if (!body) return
     await profileStore.update({
       onboarded: true,
-      ...(save && body
-        ? {
-            displayName: name.value.trim().slice(0, MAX_NAME_LENGTH),
-            body,
-            weeklyChangeLb: weeklyChange.value,
-            calorieGoal: estimateDailyGoal(body, weeklyChange.value).calories,
-          }
-        : {}),
+      displayName: name.value.trim().slice(0, MAX_NAME_LENGTH),
+      body,
+      weeklyChangeLb: weeklyChange.value,
+      calorieGoal: estimateDailyGoal(body, weeklyChange.value).calories,
     })
     await router.replace({ name: ROUTES.DIARY })
   } catch (e) {
@@ -68,13 +65,10 @@ async function finish(save: boolean): Promise<void> {
       <template #before>
         <BaseInput v-model="name" label="Your name (optional)" autocomplete="name" :maxlength="MAX_NAME_LENGTH" />
       </template>
-      <template #after>
-        <BaseButton variant="ghost" block :disabled="loading" @click="finish(false)">Skip for now</BaseButton>
-      </template>
     </BodyStatsForm>
     <template v-else>
       <GoalPlanner v-model="weeklyChange" :stats="stats" />
-      <BaseButton block :loading="loading" @click="finish(true)">Start tracking</BaseButton>
+      <BaseButton block :loading="loading" @click="finish">Start tracking</BaseButton>
       <BaseButton variant="ghost" block :disabled="loading" @click="step = 'stats'">Back</BaseButton>
     </template>
   </AuthLayout>

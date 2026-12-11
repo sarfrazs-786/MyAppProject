@@ -53,11 +53,11 @@ A mobile-first web app for logging daily food intake by meal (Breakfast, Lunch, 
 6. **Route guard:** every screen except Login / Sign up / Forgot password requires auth; unauthenticated users are redirected to Login and returned to their original destination after login.
 
 ### 3.3 First-time onboarding
-Shown once, until `onboarded` is true (skippable). Two steps:
+Shown once, until `onboarded` is true (mandatory, not skippable). Two steps:
 1. **About you:** display name (optional), gender (female/male), age, height (cm), current weight (lb), activity level.
 2. **Daily calories:** a slider from lose 2 lb/week to gain 2 lb/week in 0.5 lb steps (default lose 1 lb/week). The daily calorie number updates live as the slider moves.
 
-Calculation: maintenance = Mifflin-St Jeor BMR × activity factor; daily goal = maintenance + weeklyChange × 3500 / 7, rounded. The goal never drops below 1200 kcal (female) / 1500 kcal (male); when it is raised to that floor the user sees a notice. The result is saved as `calorieGoal` and can be edited later in Profile. Skipping saves nothing and keeps the 2000 kcal default. *(Assumption: height in cm and weight in lb; activity level was added because the estimate needs it.)*
+Calculation: maintenance = Mifflin-St Jeor BMR × activity factor; daily goal = maintenance + weeklyChange × 3500 / 7, rounded. The goal never drops below 1200 kcal (female) / 1500 kcal (male); when it is raised to that floor the user sees a notice. The result is saved as `calorieGoal` and can be edited later in Profile. *(Assumption: height in cm and weight in lb; activity level was added because the estimate needs it.)*
 
 ### 3.4 Error states
 Invalid credentials, email already in use, weak password, network failure, too many attempts, Google popup closed. Each shows a plain-language inline message, never a raw Firebase error code.
@@ -162,7 +162,7 @@ users/{uid}
   displayName: string
   email: string
   calorieGoal: number            // kcal/day
-  onboarded: boolean             // false until onboarding is finished or skipped
+  onboarded: boolean             // false until onboarding is finished
   body?: { sex, age, heightCm, weightLb, activityLevel }   // from onboarding
   weeklyChangeLb?: number        // -2..2, negative = lose
   createdAt: timestamp
