@@ -6,12 +6,22 @@ export const SEX_OPTIONS: readonly { value: Sex; label: string }[] = [
 ]
 
 /** Multipliers applied to resting energy use (BMR) to estimate maintenance calories. */
-export const ACTIVITY_LEVELS: readonly { value: ActivityLevel; label: string; factor: number }[] = [
-  { value: 'sedentary', label: 'Sedentary (little or no exercise)', factor: 1.2 },
-  { value: 'light', label: 'Lightly active (1-3 days/week)', factor: 1.375 },
-  { value: 'moderate', label: 'Moderately active (3-5 days/week)', factor: 1.55 },
-  { value: 'active', label: 'Very active (6-7 days/week)', factor: 1.725 },
+export const ACTIVITY_LEVELS: readonly {
+  value: ActivityLevel
+  label: string
+  shortLabel: string
+  factor: number
+}[] = [
+  { value: 'sedentary', label: 'Sedentary (little or no exercise)', shortLabel: 'Sedentary', factor: 1.2 },
+  { value: 'light', label: 'Lightly active (1-3 days/week)', shortLabel: 'Lightly active', factor: 1.375 },
+  { value: 'moderate', label: 'Moderately active (3-5 days/week)', shortLabel: 'Moderately active', factor: 1.55 },
+  { value: 'active', label: 'Very active (6-7 days/week)', shortLabel: 'Very active', factor: 1.725 },
 ]
+
+/** Name without the day counts, for compact displays. */
+export function activityShortLabel(level: ActivityLevel): string {
+  return ACTIVITY_LEVELS.find((a) => a.value === level)?.shortLabel ?? level
+}
 
 export const MIN_AGE = 13
 export const MAX_AGE = 100

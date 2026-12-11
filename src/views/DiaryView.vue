@@ -94,7 +94,7 @@ async function copyFromPreviousDay(meal: MealType): Promise<void> {
       <BaseSkeleton height="6rem" :count="4" />
     </template>
     <template v-else>
-      <SummaryCard :goal="goal" :totals="diary.totals" />
+      <SummaryCard :goal="goal" :totals="diary.totals" :activity-level="profileStore.profile?.body?.activityLevel" />
       <BaseEmptyState
         v-if="!hasEntries"
         title="Nothing logged yet"

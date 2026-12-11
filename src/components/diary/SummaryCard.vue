@@ -2,13 +2,14 @@
 import { computed } from 'vue'
 
 import BaseProgressRing from '@/components/ui/BaseProgressRing.vue'
-import type { NutritionTotals } from '@/types'
+import { activityShortLabel } from '@/constants/body'
+import type { ActivityLevel, NutritionTotals } from '@/types'
 import { formatGrams, formatKcal } from '@/utils/format'
 import { goalStatus, remainingCalories } from '@/utils/nutrition'
 
 import MacroPill from './MacroPill.vue'
 
-const props = defineProps<{ goal: number; totals: NutritionTotals }>()
+const props = defineProps<{ goal: number; totals: NutritionTotals; activityLevel?: ActivityLevel }>()
 
 const status = computed(() => goalStatus(props.goal, props.totals.calories))
 const remaining = computed(() => remainingCalories(props.goal, props.totals.calories))
@@ -29,7 +30,13 @@ const remainingLabel = computed(() => (remaining.value >= 0 ? 'remaining' : 'ove
         <span class="ring__label">{{ remainingLabel }}</span>
       </BaseProgressRing>
       <dl class="stats">
-        <div><dt>Goal</dt><dd>{{ formatKcal(goal) }}</dd></div>
+        <div>
+          <dt>Goal</dt>
+          <dd>{{ formatKcal(goal) }}</dd>
+          <dd v-if="activityLevel" class="stats__activity" :aria-label="`Activity level: ${activityShortLabel(activityLevel)}`">
+            {{ activityShortLabel(activityLevel) }}
+          </dd>
+        </div>
         <div><dt>Food</dt><dd>{{ formatKcal(totals.calories) }}</dd></div>
       </dl>
     </div>
@@ -88,6 +95,15 @@ const remainingLabel = computed(() => (remaining.value >= 0 ? 'remaining' : 'ove
   margin: 0;
   font-size: var(--font-size-lg);
   font-weight: 800;
+}
+.stats .stats__activity {
+  display: inline-block;
+  margin-top: var(--space-1);
+  padding: 0 var(--space-2);
+  background: var(--hero-surface);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
 }
 .macros {
   display: grid;
